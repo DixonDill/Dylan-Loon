@@ -28,7 +28,6 @@ Dylan 的 Loon 分流规则与插件仓库。所有规则内容都镜像/合并�
 - Talkatone（Final）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Talkatone.list
 - Telegram（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Telegram.list
 - TikTok（US AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/TikTok.list
-- Netflix（SG AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Netflix.list
 - Google（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Google.list
 - Spotify（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Spotify.list
 - Social（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Social.list
