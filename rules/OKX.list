@@ -1,0 +1,10 @@
+# OKX（欧易）— 订阅策略：SG AUTO（OKX 对香港/日本/美国 IP 按地区限制，新加坡有牌照开放）
+# 来源：blackmatrix7、dler、ACL4SSR 三处 Crypto 清单交叉核对，核心域名一致
+# 快照日期：2026-11-30，上游更新不会自动同步
+
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,okx-dns.com
+DOMAIN-SUFFIX,okx-dns1.com
+DOMAIN-SUFFIX,okx-dns2.com
