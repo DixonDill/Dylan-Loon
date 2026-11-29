@@ -31,6 +31,9 @@ Dylan 的 Loon 分流规则与插件仓库。所有规则内容都镜像/合并�
 - Netflix（SG AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Netflix.list
 - YouTube（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/YouTube.list
 - Google（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Google.list
+- Spotify（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Spotify.list
+- Social（HK AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Social.list
+- Streaming（SG AUTO）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/Streaming.list
 - CN-Direct（DIRECT）：https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/rules/CN-Direct.list
 
 插件：
