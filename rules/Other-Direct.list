@@ -33,3 +33,8 @@ DOMAIN,m.kugou.com
 
 # 酷我音乐
 DOMAIN,m.kuwo.cn
+
+# huosu
+DOMAIN-SUFFIX,huosuapi.cc
+DOMAIN-SUFFIX,hsimg.cc
+DOMAIN-SUFFIX,huosucdn.com
