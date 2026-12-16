@@ -145,11 +145,21 @@ if (typeof $response === "undefined") {
       if (k.toLowerCase() === "referer") continue;
       headers[k] = srcH[k];
     }
-    if (ref) headers["Referer"] = ref;
+    var origRef = "";
+    for (var k2 in srcH) if (k2.toLowerCase() === "referer") origRef = srcH[k2];
+    if (ref && !origRef) headers["Referer"] = ref;
+    else if (origRef) headers["Referer"] = origRef;
     $done({ headers: headers });
   }
 } else {
   var h = hostOf($request.url);
+  var reqRef = "";
+  var reqH = $request.headers || {};
+  for (var k3 in reqH) if (k3.toLowerCase() === "referer") reqRef = reqH[k3];
+  if (endsWith(hostOf(reqRef), "mrds66.com") && pathOf(reqRef).length > 1) {
+    // Safari 直接打开每日大赛时页面 JS 会自己解密，插件再解一次会双重解密把图弄坏，原样放行
+    $done({});
+  } else {
   var body = $response.body;
   var b = null;
   if (body instanceof Uint8Array) b = body;
@@ -163,4 +173,5 @@ if (typeof $response === "undefined") {
       tryMirrors(h, pathOf($request.url), 0);
     } else { $done({}); }
   }
+}
 }
