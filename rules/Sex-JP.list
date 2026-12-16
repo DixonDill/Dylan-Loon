@@ -7,3 +7,8 @@ DOMAIN-SUFFIX,awsimgsrc.dmm.co.jp
 
 # 预告片/元数据
 DOMAIN-SUFFIX,image.mgstage.com
+
+# Avdb
+DOMAIN-SUFFIX,avdb.tv
+DOMAIN-SUFFIX,avdb.in
+DOMAIN-SUFFIX,avdb.site
