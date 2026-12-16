@@ -164,7 +164,7 @@ if (typeof $response === "undefined") {
     if (lk4 === "sec-fetch-dest") secDest = reqH[k4];
   }
   var browserLike = /Safari\//.test(ua) || secDest === "image";
-  if (browserLike && (endsWith(h, "tukqxb.cn") || endsWith(h, "ollkqg.cn"))) {
+  if (browserLike) { // 所有加密图床同理：网页自己会解密（每日大赛/51吃瓜/黄果等），插件只服务 Rex 模块
     // Safari 直接打开每日大赛时页面 JS 会自己解密，插件再解一次会双重解密把图弄坏，原样放行
     $done({});
   } else {
