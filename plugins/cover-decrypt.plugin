@@ -7,8 +7,8 @@
 ^https?://([a-z0-9-]+\.jdbstatic\.com/.*) https://images.weserv.nl/?url=$1 302
 
 [Script]
-http-request ^https?://(pic\.[^/]+|[^/]+\.(frcfwb\.cn|ollkqg\.cn|tukqxb\.cn|ksfwni\.cn|lkkwip\.cn)|[^/]*th91jx\.(xyz|com))/ script-path=https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/scripts/cover-decrypt.js, timeout=5, tag=封面Referer
-http-response ^https?://(pic\.[^/]+|[^/]+\.(frcfwb\.cn|ollkqg\.cn|tukqxb\.cn|ksfwni\.cn|lkkwip\.cn))/ script-path=https://cdn.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/scripts/cover-decrypt.js, requires-body=true, binary-body-mode=true, max-size=4194304, timeout=15, tag=封面解密
+http-request ^https?://(pic\.[^/]+|[^/]+\.(frcfwb\.cn|ollkqg\.cn|tukqxb\.cn|ksfwni\.cn|lkkwip\.cn)|[^/]*th91jx\.(xyz|com))/ script-path=https://gcore.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/scripts/cover-decrypt.js, timeout=5, tag=封面Referer
+http-response ^https?://(pic\.[^/]+|[^/]+\.(frcfwb\.cn|ollkqg\.cn|tukqxb\.cn|ksfwni\.cn|lkkwip\.cn))/ script-path=https://gcore.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/scripts/cover-decrypt.js, requires-body=true, binary-body-mode=true, max-size=4194304, timeout=15, tag=封面解密
 
 [MITM]
 hostname = pic.*.cn, pic.*.com, *.frcfwb.cn, *.ollkqg.cn, *.tukqxb.cn, *.ksfwni.cn, *.lkkwip.cn, *.jdbstatic.com, th91jx.xyz, *.th91jx.xyz, th91jx.com, *.th91jx.com, pic.qnlycc.cn, pic.biacea.cn, pic.mmgbaa.cn, pic.vojggi.cn, pic.elcvgx.com, pic.adjykj.com, pic.gwvoos.com, pic.fisawck.cn, pic.tuafjz.cn, pic.tkzdds.cn, pic.wirqed.cn, pic.drleao.cn
