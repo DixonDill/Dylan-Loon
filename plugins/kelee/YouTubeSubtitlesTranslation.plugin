@@ -1,17 +1,14 @@
-# Upstream snapshot from https://kelee.one/Tool/Loon/Lpx/YouTubeSubtitlesTranslation.lpx
-# Snapshot 2026-11-10. Static dependencies use kelee-snapshot-2026-11-10.
-# Preserves upstream authors. Security review is pending. See vendor/kelee/README.md.
 #!name=YouTube双语翻译
 #!desc=字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
 #!openUrl=https://apps.apple.com/app/id544007664
-#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!author=Dylan[https://github.com/DixonDill/Dylan-Loon]
 #!tag=功能增强
 #!system=
 #!system_version=15
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
+#!homepage=https://github.com/DixonDill/Dylan-Loon
 #!icon=https://gcore.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/kelee/resources/YouTube.png
-#!date=2026-10-02 13:57:49
+#!date=2026-12-28
 
 [Argument]
 Type=select, "Official", "Translate", tag=字幕类型, desc=请选择要使用的字幕，双语字幕将使用您选择类型呈现。

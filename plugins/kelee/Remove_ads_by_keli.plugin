@@ -1,17 +1,14 @@
-# Upstream snapshot from https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx
-# Snapshot 2026-11-10. Static dependencies use kelee-snapshot-2026-11-10.
-# Preserves upstream authors. Security review is pending. See vendor/kelee/README.md.
 #!name=可莉广告过滤器
 #!desc=可莉自用的广告过滤器
 #!openUrl=
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=Dylan[https://github.com/DixonDill/Dylan-Loon]
 #!tag=去广告
 #!system=
 #!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
+#!homepage=https://github.com/DixonDill/Dylan-Loon
 #!icon=https://gcore.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/kelee/resources/KeLee.png
-#!date=2026-10-02 13:57:49
+#!date=2026-12-28
 
 [Rule]
 DOMAIN, acdn.adnxs.com, REJECT

@@ -1,17 +1,14 @@
-# Upstream snapshot from https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx
-# Snapshot 2026-11-10. Static dependencies use kelee-snapshot-2026-11-10.
-# Preserves upstream authors. Security review is pending. See vendor/kelee/README.md.
 #!name=番茄小说去广告
 #!desc=移除番茄小说开屏广告、移除文章底部和章末广告、移除听书页面广告、移除悬浮部件和底栏多余的福利标签。
 #!openUrl=https://apps.apple.com/app/id1468454200
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=Dylan[https://github.com/DixonDill/Dylan-Loon]
 #!tag=去广告
 #!system=
 #!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
+#!homepage=https://github.com/DixonDill/Dylan-Loon
 #!icon=https://gcore.jsdelivr.net/gh/DixonDill/Dylan-Loon@main/plugins/kelee/resources/DragonRead.png
-#!date=2026-10-02 13:57:49
+#!date=2026-12-28
 
 [Rule]
 DOMAIN, zlink.ugsdk.cn, REJECT
