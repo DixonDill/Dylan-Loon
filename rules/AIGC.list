@@ -69,6 +69,15 @@ DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN,hatch.ecto1.ai
+DOMAIN,node.hatch.one
+DOMAIN,meta.privacy-gateway.cloudflare.com
+DOMAIN,meta.hpke-keys.privacy-gateway.cloudflare.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN-SUFFIX,fbpigeon.com
 
 # Gemini
 DOMAIN,ai.google.dev
