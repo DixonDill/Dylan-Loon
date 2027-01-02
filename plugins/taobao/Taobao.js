@@ -78,6 +78,10 @@
     "tab_hide_chaowan",
     "mine_hide_coupon_card",
     "tab_hide_shuangdan",
+    "tab_hide_chongwu",
+    "tab_hide_chaojilijian",
+    "tab_hide_shengqianzhou",
+    "tab_hide_unknown",
   ];
 
   function parseArgs() {
@@ -222,7 +226,11 @@
     if (CFG.tab_hide_shepin && (tid === "pindao_luxury" || txt === "奢品")) return true;
     if (CFG.tab_hide_chaowan && (tid === "pindao_chaowan" || txt === "潮玩")) return true;
     if (CFG.tab_hide_shuangdan && (txt.includes("双旦") || txt.includes("双旦礼遇"))) return true;
-    return false;
+    if (CFG.tab_hide_chaojilijian && (tid === "1000000100073960527" || txt.includes("超级立减"))) return true;
+    if (CFG.tab_hide_shengqianzhou && (tid === "1000000100101101527" || txt.includes("省钱周"))) return true;
+    if (CFG.tab_hide_chongwu && (tid.includes("chongwu") || tid.includes("pet") || txt === "宠物")) return true;
+    // 未知新频道白名单兜底（上游 2026-12-29）：未匹配任何已知频道的顶栏项按开关屏蔽
+    return CFG.tab_hide_unknown;
   }
 
   function cleanCategoryTab(sec) {
@@ -314,6 +322,9 @@
         if ((lk === "searchtext" || lk === "displaytext") && v.length > 0) {
           node[k] = "";
           changed = true;
+        } else if (lk === "searchtextconfig" && v.length > 2) {
+          node[k] = "{}";
+          changed = true;
         }
       } else if (v && typeof v === "object") {
         if (clearHotWordsDeep(v, depth + 1)) changed = true;
@@ -335,11 +346,13 @@
       const c = (it && it.content) || {};
       const title = String(c.title || c.selectTitle || "");
       const biz = String(c.bizCode || "").toLowerCase();
-      const keep =
+      const isCore =
         title.includes("推荐") ||
         title.includes("关注") ||
         biz.includes("tuijian") ||
         biz.includes("subscribe");
+      const isShangou = title.includes("闪购") || biz.includes("eleme");
+      const keep = isCore || (isShangou && !CFG.tab_hide_shangou) || (!isCore && !isShangou && !CFG.tab_hide_unknown);
       if (keep) kept.push(it);
       else changed = true;
     }
@@ -911,6 +924,40 @@
     } else {
       if (processSingleJson(purifyMineJson)) return;
     }
+    $done({});
+    return;
+  }
+
+  // upp/mp.ucp 网关（上游 2026-12-29 新增覆盖）：清空广告调度缓存/优先级/策略
+  if (lowerUrl.includes("mtop.taobao.upp.service.gateway") ||
+      lowerUrl.includes("mtop.taobao.mp.ucp.forward.gateway")) {
+    if (processSingleJson((root) => {
+      const d = root && root.data;
+      if (!d || typeof d !== "object") return false;
+      let changed = false;
+      if (d.schemeMapCache && typeof d.schemeMapCache === "object" && Object.keys(d.schemeMapCache).length > 0) {
+        d.schemeMapCache = {};
+        changed = true;
+      }
+      if (Array.isArray(d.globalPriority) && d.globalPriority.length > 0) {
+        d.globalPriority = [];
+        changed = true;
+      }
+      if (d.policies && typeof d.policies === "object" && Object.keys(d.policies).length > 0) {
+        d.policies = {};
+        changed = true;
+      }
+      return changed;
+    })) return;
+    $done({});
+    return;
+  }
+
+  // regera 搜索框（上游 2026-12-29 新增覆盖）：清搜索框滚动词
+  if (lowerUrl.includes("mtop.taobao.regera.searchbar.get")) {
+    if (processSingleJson((root) => {
+      return !!(root && root.data && root.data.searchBox && clearHotWordsDeep(root.data.searchBox, 0));
+    })) return;
     $done({});
     return;
   }
