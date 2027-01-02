@@ -59,8 +59,6 @@ DOMAIN-SUFFIX,dig.bdurl.net,REJECT
 # ---------- 档位 D：番茄小说开屏/章末/听书广告域名（合并自 kelee 版，2026-12-28） ----------
 DOMAIN,zlink.ugsdk.cn, REJECT
 DOMAIN,mon.toutiaocloud.net, REJECT
-DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com, REJECT
-DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com, REJECT
 DOMAIN,p3-developer.bytemaimg.com, REJECT
 DOMAIN,webcast-open.douyin.com, REJECT
 DOMAIN,log3-applog.fqnovel.com, REJECT
@@ -73,7 +71,6 @@ DOMAIN,rtlog5-applog.fqnovel.com, REJECT
 DOMAIN,effect.snssdk.com, REJECT
 DOMAIN,i.snssdk.com, REJECT
 DOMAIN,is-lq.snssdk.com, REJECT
-DOMAIN,is.snssdk.com, REJECT
 DOMAIN,security.snssdk.com, REJECT
 DOMAIN,vas.snssdk.com, REJECT
 DOMAIN,mon.toutiaocloud.com, REJECT
