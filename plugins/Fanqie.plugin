@@ -1,7 +1,7 @@
 #!name=番茄系去广告（番茄小说/畅听/红果）
 #!author=Dylan[https://github.com/DixonDill/Dylan-Loon]
 #!homepage=https://github.com/DixonDill/Dylan-Loon
-#!date=2026-12-28
+#!date=2027-01-02
 #!desc=拦截穿山甲广告 SDK 与埋点域名；信息流广告由远程 js 改写响应剔除。手机粘贴地址即可导入，无需电脑，也无需改脚本。
 #!system=ios
 
@@ -37,12 +37,8 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,oceanengine.com,REJECT
 
-# ---------- 档位 B：埋点与监控（安全，只是少上报） ----------
-DOMAIN-SUFFIX,mon.snssdk.com,REJECT
-DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
-DOMAIN-SUFFIX,apm.snssdk.com,REJECT
-DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
-DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+# ---------- 档位 B：埋点与监控 ----------
+# 2027-01-02 瘦身：原字节全系共用埋点域名已删（误杀抖音小火人）。番茄自身埋点见档位 D 保留项。
 
 # ---------- 档位 C：有风险，默认注释掉 ----------
 # log.snssdk.com 是 AppLog 主通道，部分版本的登录/风控也复用；
@@ -56,11 +52,9 @@ DOMAIN-SUFFIX,dig.bdurl.net,REJECT
 #   api.fqnovel.com
 #   lf3-reading.fqnovelpic.com            （封面/插图 CDN）
 
-# ---------- 档位 D：番茄小说开屏/章末/听书广告域名（合并自 kelee 版，2026-12-28） ----------
-DOMAIN,zlink.ugsdk.cn, REJECT
-DOMAIN,mon.toutiaocloud.net, REJECT
-DOMAIN,p3-developer.bytemaimg.com, REJECT
-DOMAIN,webcast-open.douyin.com, REJECT
+# ---------- 档位 D：番茄系自身埋点 + 广告接口（2027-01-02 瘦身后） ----------
+# 原 kelee 版整批字节全系共用域名已删（误杀抖音小火人，实测单域名1分钟拒绝168次）。
+# 只留 fqnovel 系埋点与 ads 广告接口。
 DOMAIN,log3-applog.fqnovel.com, REJECT
 DOMAIN,log5-applog.fqnovel.com, REJECT
 DOMAIN,mon11-misc-lq.fqnovel.com, REJECT
@@ -68,24 +62,8 @@ DOMAIN,mon11-misc.fqnovel.com, REJECT
 DOMAIN,mon3-misc.fqnovel.com, REJECT
 DOMAIN,rtlog3-applog.fqnovel.com, REJECT
 DOMAIN,rtlog5-applog.fqnovel.com, REJECT
-DOMAIN,effect.snssdk.com, REJECT
-DOMAIN,i.snssdk.com, REJECT
-DOMAIN,is-lq.snssdk.com, REJECT
-DOMAIN,security.snssdk.com, REJECT
-DOMAIN,vas.snssdk.com, REJECT
-DOMAIN,mon.toutiaocloud.com, REJECT
-DOMAIN,abtest3-misc.zijieapi.com, REJECT
 DOMAIN,ads3-normal.zijieapi.com, REJECT
 DOMAIN,ads5-normal.zijieapi.com, REJECT
-DOMAIN,feedback-c.zijieapi.com, REJECT
-DOMAIN,gecko3.zijieapi.com, REJECT
-DOMAIN,gecko5.zijieapi.com, REJECT
-DOMAIN,ma.zijieapi.com, REJECT
-DOMAIN,minigame3-normal.zijieapi.com, REJECT
-DOMAIN,minigame5-normal.zijieapi.com, REJECT
-DOMAIN,mssdk.zijieapi.com, REJECT
-DOMAIN,timon.zijieapi.com, REJECT
-DOMAIN,vcs.zijieapi.com, REJECT
 
 [Script]
 
@@ -97,4 +75,4 @@ http-response ^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.c
 [MITM]
 
 # 只对接口域名做 MITM，不碰图片/CDN，省电省流量
-hostname = %APPEND% *.fqnovel.com, *.snssdk.com, *.zijieapi.com
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, imapi-oth.zijieapi.com
